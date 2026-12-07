@@ -39,7 +39,14 @@ type TimetableItem =
       subject_name: string;
     }
   | {
-      type: "break" | "free_period";
+      type: "break";
+      id: string;
+      start_time: string;
+      end_time: string;
+      period_number: number | null;
+    }
+  | {
+      type: "free_period";
       id: string;
       start_time: string;
       end_time: string;
@@ -63,7 +70,6 @@ export default function StudentTimetable({
   scheduleEvents,
 }: Props) {
   const today = new Date().getDay();
-
   const initialDay = today >= 1 && today <= 5 ? today : 1;
 
   const [selectedDay, setSelectedDay] = useState(initialDay);
